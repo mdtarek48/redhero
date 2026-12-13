@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.redhero_eight.twa",
+      "sha256_cert_fingerprints": [
+        "71:C2:C7:06:FB:62:6F:7C:D8:5E:4E:4B:23:38:03:6F:EB:E7:6D:91:5A:64:67:34:D3:78:F8:68:A2:97:B3:6A"
+      ]
+    }
+  }
+]
