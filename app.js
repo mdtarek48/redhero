@@ -2434,23 +2434,15 @@ function handleInstallApp() {
 async function executeAppInstall() {
   closeModal('directInstallModal');
 
-  const promptEvent = window.deferredInstallPrompt;
+  const apkUrl = '/blood-seba.apk';
+  const link = document.createElement('a');
+  link.href = apkUrl;
+  link.setAttribute('download', 'blood-seba.apk');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-  if (promptEvent) {
-    promptEvent.prompt();
-    try {
-      const choice = await promptEvent.userChoice;
-      if (choice && choice.outcome === 'accepted') {
-        showToast('🎉 অ্যাপটি ইনস্টল হয়ে আপনার হোম স্ক্রিনে যুক্ত হচ্ছে...', 'success');
-        window.deferredInstallPrompt = null;
-      }
-    } catch (e) {
-      console.warn('User choice error:', e);
-    }
-    return;
-  }
-
-  showToast('ব্রাউজারের ইনস্টল ডায়ালগে "Install" চাপুন...', 'info');
+  showToast('📥 ব্লাড সেবা APK ডাউনলোড শুরু হয়েছে...', 'success');
 }
 
 
