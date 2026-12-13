@@ -638,7 +638,7 @@ function renderPublicDonors() {
             <h3 class="donor-card-name">${donor.name}</h3>
             <div class="donor-card-location">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <span>${donor.district}, ${donor.area}</span>
+              <span>${donor.area ? `${donor.district}, ${donor.area}` : donor.district}</span>
             </div>
           </div>
         </div>
@@ -775,7 +775,7 @@ function openReserveDonorModal(donorId, donorName, bloodGroup, district) {
   if (titleEl) titleEl.textContent = `📅 ৩ দিনের জন্য ${donor.name}-কে রিজার্ভ করুন`;
 
   const subEl = document.getElementById('reserveModalSubtitle');
-  if (subEl) subEl.textContent = `রক্তের গ্রুপ: ${donor.bloodGroup} • জেলা: ${donor.district}, ${donor.area}`;
+  if (subEl) subEl.textContent = `রক্তের গ্রুপ: ${donor.bloodGroup} • জেলা: ${donor.area ? `${donor.district}, ${donor.area}` : donor.district}`;
 
   openModal('reserveDonorModal');
 
@@ -1253,7 +1253,7 @@ async function handleDonorRegister(e) {
   const bloodGroup = document.getElementById('regBloodGroup').value;
   const phone = document.getElementById('regPhone').value.trim();
   const district = document.getElementById('regDistrict').value;
-  const area = document.getElementById('regArea').value.trim();
+  const area = document.getElementById('regArea')?.value.trim() || '';
   const lastDonationInput = document.getElementById('regLastDonation').value;
   const password = document.getElementById('regPassword').value;
 
@@ -1342,7 +1342,7 @@ function renderDonorDashboard() {
   document.getElementById('dashAvatarGroup').textContent = donor.bloodGroup;
   document.getElementById('dashDonorName').textContent = donor.name;
   document.getElementById('dashDonorPhone').textContent = '📱 ' + donor.phone;
-  document.getElementById('dashDonorCity').textContent = `📍 ${donor.district}, ${donor.area}`;
+  document.getElementById('dashDonorCity').textContent = `📍 ${donor.area ? `${donor.district}, ${donor.area}` : donor.district}`;
 
   const approvalPill = document.getElementById('dashApprovalStatus');
   const pendingWarning = document.getElementById('dashPendingWarning');
@@ -1500,7 +1500,7 @@ function renderAdminPanel() {
         <td><strong>${donor.name}</strong></td>
         <td><span class="donor-cell-group">${donor.bloodGroup}</span></td>
         <td>${donor.phone}</td>
-        <td>${donor.district}, ${donor.area}</td>
+        <td>${donor.area ? `${donor.district}, ${donor.area}` : donor.district}</td>
         <td>${donor.registeredAt || 'আজ'}</td>
         <td><span class="status-pill pending">রিভিউ প্রয়োজন</span></td>
         <td>
@@ -1572,7 +1572,7 @@ function renderApprovedDonorsTable(list) {
         <td><strong>${donor.name}</strong></td>
         <td><span class="donor-cell-group">${donor.bloodGroup}</span></td>
         <td>${donor.phone}</td>
-        <td>${donor.district}, ${donor.area}</td>
+        <td>${donor.area ? `${donor.district}, ${donor.area}` : donor.district}</td>
         <td>${lastStr}</td>
         <td>
           ${inCooldown ? `
@@ -1732,7 +1732,7 @@ async function handleAdminAddDonor(e) {
   const bloodGroup = document.getElementById('manualBloodGroup').value;
   const phone = document.getElementById('manualPhone').value.trim();
   const district = document.getElementById('manualDistrict').value;
-  const area = document.getElementById('manualArea').value.trim();
+  const area = document.getElementById('manualArea')?.value.trim() || '';
   const statusChoice = document.getElementById('manualStatus').value;
   const lastDonationDateInput = document.getElementById('manualLastDonation').value;
   const customPassword = document.getElementById('manualPassword')?.value?.trim();
@@ -1860,7 +1860,8 @@ function adminOpenEditDonorModal(donorId) {
     }
   }
 
-  document.getElementById('editDonorArea').value = donor.area || '';
+  const editAreaEl = document.getElementById('editDonorArea');
+  if (editAreaEl) editAreaEl.value = donor.area || '';
   document.getElementById('editDonorApprovalStatus').value = donor.approvalStatus || 'APPROVED';
 
   const inCooldown = isDonorInCooldown(donor);
@@ -1934,7 +1935,7 @@ async function handleAdminEditDonor(e) {
   const bloodGroup = document.getElementById('editDonorBloodGroup').value;
   const phone = document.getElementById('editDonorPhone').value.trim();
   const district = document.getElementById('editDonorDistrict').value;
-  const area = document.getElementById('editDonorArea').value.trim();
+  const area = document.getElementById('editDonorArea')?.value.trim() || '';
   const approvalStatus = document.getElementById('editDonorApprovalStatus').value;
   const cooldownChoice = document.getElementById('editDonorCooldownStatus').value;
   const lastDonationInput = document.getElementById('editDonorLastDonation').value;
